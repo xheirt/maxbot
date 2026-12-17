@@ -1,0 +1,1 @@
+﻿"""MAX Inbox Assistant package."""
