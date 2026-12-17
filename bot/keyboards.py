@@ -7,13 +7,19 @@ WELCOME_TEXT = (
     "Команды: /start, /help."
 )
 
-# MAX inline keyboard payload. Button callbacks are handled in handlers.py.
-MAIN_KEYBOARD = {
-    "type": "inline_keyboard",
-    "payload": {
-        "buttons": [[
-            {"type": "callback", "text": "Кратко", "payload": "summarize"},
-            {"type": "callback", "text": "Задачи и даты", "payload": "extract_tasks"},
-        ]]
-    },
+MODE_LABELS = {
+    "brief": "Коротко",
+    "tasks": "Задачи и даты",
+    "simple": "Объяснить проще",
+    "reply": "Подготовить ответ",
 }
+
+
+def mode_keyboard() -> list[dict]:
+    buttons = [
+        [{"type": "callback", "text": MODE_LABELS["brief"], "payload": "mode:brief"}],
+        [{"type": "callback", "text": MODE_LABELS["tasks"], "payload": "mode:tasks"}],
+        [{"type": "callback", "text": MODE_LABELS["simple"], "payload": "mode:simple"}],
+        [{"type": "callback", "text": MODE_LABELS["reply"], "payload": "mode:reply"}],
+    ]
+    return [{"type": "inline_keyboard", "payload": {"buttons": buttons}}]

@@ -21,7 +21,7 @@ async def webhook(request: Request, supplied_secret: str | None = Header(default
     if MAX_WEBHOOK_SECRET and supplied_secret != MAX_WEBHOOK_SECRET:
         raise HTTPException(status_code=401, detail="Invalid webhook secret")
     update = await request.json()
-    if update.get("update_type") == "message_created":
+    if update.get("update_type") in {"message_created", "message_callback"}:
         try:
             await handle_update(update)
         except Exception:
@@ -43,7 +43,7 @@ async def subscribe() -> dict:
     async with httpx.AsyncClient(timeout=30) as client:
         response = await client.post(
             f"{MAX_API}/subscriptions", headers=headers(),
-            json={"url": f"{PUBLIC_BASE_URL}/webhook", "update_types": ["message_created", "bot_started"], "secret": MAX_WEBHOOK_SECRET},
+            json={"url": f"{PUBLIC_BASE_URL}/webhook", "update_types": ["message_created", "message_callback", "bot_started"], "secret": MAX_WEBHOOK_SECRET},
         )
         response.raise_for_status()
         return response.json()
